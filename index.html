@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Комиксы в образовании</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 50%, #f0f9ff 100%);
+            background-attachment: fixed;
+            color: #2c2c2c;
+            line-height: 1.8;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Комиксные лучи света - анимированные */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -10%;
+            left: 5%;
+            width: 400px;
+            height: 400px;
+            background: 
+                repeating-conic-gradient(from 0deg, transparent 0deg 10deg, rgba(255, 200, 100, 0.08) 10deg 20deg);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(40px);
+            animation: rotateRays 30s linear infinite;
+        }
+
+        @keyframes rotateRays {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Радиальный градиент - анимированный */
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -15%;
+            right: 10%;
+            width: 500px;
+            height: 500px;
+            background: 
+                radial-gradient(circle, rgba(100, 200, 255, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(50px);
+            animation: floatBackground 10s ease-in-out infinite;
+        }
+
+        @keyframes floatBackground {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(50px); }
+        }
+
+
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Заголовок */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .logo {
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 30px;
+            animation: slideDown 0.8s ease-out;
+            filter: drop-shadow(0 10px 30px rgba(255, 107, 53, 0.25));
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 40%, #6c5ce7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #555;
+            font-weight: 500;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Основной контент блоки */
+        .section {
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.3s; }
+        .section:nth-child(5) { animation-delay: 0.4s; }
+        .section:nth-child(6) { animation-delay: 0.5s; }
+
+        /* Стилизованные блоки - эффект стекла */
+        .block {
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: visible;
+            backdrop-filter: blur(25px) saturate(1.8);
+            background: rgba(255, 255, 255, 0.4) !important;
+            border: 2.5px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+            color: #1a1a1a;
+            margin-top: 35px;
+        }
+
+        /* Левая подвеска */
+        .block::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 30%;
+            width: 20px;
+            height: 22px;
+            background: linear-gradient(135deg, #888 0%, #aaa 50%, #888 100%);
+            border-radius: 3px 3px 8px 8px;
+            box-shadow: inset -1px 0 2px rgba(255,255,255,0.4), 0 2px 5px rgba(0,0,0,0.2);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Правая подвеска */
+        .block::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: 30%;
+            width: 20px;
+            height: 22px;
+            background: linear-gradient(135deg, #888 0%, #aaa 50%, #888 100%);
+            border-radius: 3px 3px 8px 8px;
+            box-shadow: inset -1px 0 2px rgba(255,255,255,0.4), 0 2px 5px rgba(0,0,0,0.2);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .block:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+            border: 2.5px solid rgba(255, 255, 255, 0.95);
+        }
+
+        /* Блок 1 - оранжевый */
+        .block-orange {
+            background: rgba(255, 152, 0, 0.15) !important;
+        }
+
+        /* Блок 2 - фиолетовый */
+        .block-purple {
+            background: rgba(156, 39, 176, 0.15) !important;
+        }
+
+        /* Блок 3 - голубой */
+        .block-blue {
+            background: rgba(33, 150, 243, 0.15) !important;
+        }
+
+        /* Блок 4 - зелёный */
+        .block-green {
+            background: rgba(76, 175, 80, 0.15) !important;
+        }
+
+        /* Блок 5 - розовый */
+        .block-pink {
+            background: rgba(233, 30, 99, 0.15) !important;
+        }
+
+        /* Блок 6 - индиго */
+        .block-dark {
+            background: rgba(63, 81, 181, 0.15) !important;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #1a1a1a;
+        }
+
+        h2::before {
+            content: '';
+            width: 8px;
+            height: 40px;
+            background: linear-gradient(to bottom, #ff6b35, #f7931e);
+            border-radius: 4px;
+            opacity: 0.7;
+        }
+
+        .block-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        /* Список с буллитами */
+        .features-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .features-list li {
+            padding: 12px 0 12px 40px;
+            position: relative;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #1a1a1a;
+        }
+
+        /* Специальный блок для выделения */
+        .highlight-box {
+            background: rgba(0, 0, 0, 0.08);
+            border-left: 4px solid rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-style: italic;
+            color: #1a1a1a;
+        }
+
+        /* Иконки-сердца */
+        .emoji-icon {
+            font-size: 1.5rem;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .logo {
+                max-width: 150px;
+            }
+
+            .block {
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .block-text {
+                font-size: 0.95rem;
+            }
+
+            .features-list li {
+                font-size: 0.9rem;
+                padding-left: 35px;
+            }
+
+            .container {
+                padding: 30px 15px;
+            }
+        }
+
+        /* Адаптивность для маленьких экранов */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .logo {
+                max-width: 120px;
+            }
+
+            .block {
+                padding: 20px 15px;
+                border-radius: 15px;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+                gap: 10px;
+            }
+
+            h2::before {
+                width: 6px;
+                height: 30px;
+            }
+
+            .block-text {
+                font-size: 0.9rem;
+            }
+
+            .features-list li {
+                font-size: 0.85rem;
+                padding-left: 30px;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* Плавные переходы */
+        .block h2, .block p, .block li {
+            transition: color 0.3s ease;
+        }
+
+        .block:hover h2 {
+            letter-spacing: 0.5px;
+        }
+
+        /* Финальный блок с ссылкой */
+        .cta-link {
+            display: inline-block;
+            background: rgba(255, 107, 53, 0.2);
+            color: #ff6b35;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 107, 53, 0.4);
+        }
+
+        .cta-link:hover {
+            background: rgba(255, 107, 53, 0.3);
+            border-color: #ff6b35;
+            transform: translateX(5px);
+            color: #e55100;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <div class="header">
+            <img src="https://fs20.getcourse.ru/fileservice/file/download/a/174720/sc/298/h/c7eb295d59c793e66f91ff4a212aab0f.png" alt="ПедСреда логотип" class="logo" loading="lazy">
+            <h1>🌟 Комиксы в образовании</h1>
+            <p class="subtitle">Визуальные истории как инструмент обучения и вдохновения</p>
+        </div>
+
+        <!-- Блок 1: Введение -->
+        <div class="section">
+            <div class="block block-orange">
+                <h2>🌟 Зачем комиксы в классе?</h2>
+                <p class="block-text">
+                    Хотите сделать уроки ярче и вовлечь учащихся в активную работу? Попробуйте генератор комиксов — инструмент, который поможет легко создавать визуальные истории прямо в браузере.
+                </p>
+                <p class="block-text">
+                    С его помощью вы сможете вместе с учениками превращать учебный материал в комиксы, развивать креативное мышление и навыки визуализации. Никакой установки не требуется — всё работает онлайн!
+                </p>
+            </div>
+        </div>
+
+        <!-- Блок 2: Возможности генератора -->
+        <div class="section">
+            <div class="block block-purple">
+                <h2>🌟 Что вы сможете делать</h2>
+                <ul class="features-list">
+                    <li>Выбирать и настраивать шрифты, размер и цвет текста</li>
+                    <li>Редактировать изображения: удалять, поворачивать, заменять и загружать свои</li>
+                    <li>Использовать готовые шаблоны и выноски для реплик персонажей</li>
+                    <li>Изменять форму и оформление выносок по своему желанию</li>
+                    <li>Работать в режиме без интернета при необходимости</li>
+                </ul>
+                <div class="highlight-box">
+                    <span class="emoji-icon">📁</span>
+                    Сохраняйте готовые работы в форматах PDF и PNG — распечатывайте, показывайте на уроке или отправляйте ученикам!
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок 3: Простота в использовании -->
+        <div class="section">
+            <div class="block block-blue">
+                <h2>🌟 Просто и удобно</h2>
+                <p class="block-text">
+                    Генератор комиксов отличается интуитивным интерфейсом и простотой использования. Перед началом работы достаточно ознакомиться с инструкцией — и вы сможете быстро освоить все возможности инструмента.
+                </p>
+                <ul class="features-list">
+                    <li>Интуитивный интерфейс, не требующий специальных навыков</li>
+                    <li>Быстрое обучение с помощью встроенной инструкции</li>
+                    <li>Возможность работы с полным функционалом за несколько минут</li>
+                    <li>Подходит для учителей и учеников всех уровней подготовки</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Блок 4: ИИ и комиксы -->
+        <div class="section">
+            <div class="block block-green">
+                <h2>🌟 Искусственный интеллект в помощь</h2>
+                <p class="block-text">
+                    Сегодня возможности создания комиксов выходят на новый уровень благодаря искусственному интеллекту! Современные ИИ-инструменты действительно прекрасно генерируют полноценные, визуально привлекательные и содержательные комиксы.
+                </p>
+                <ul class="features-list">
+                    <li>ChatGPT может продумывать сюжет и создавать логичную структуру</li>
+                    <li>Написание грамотных текстов без ошибок на 100%</li>
+                    <li>Реализация идей образовательного комикса практически полностью</li>
+                    <li>Создание ярких, понятных комиксов для любых учебных задач</li>
+                    <li>Возможность адаптации под объяснение сложных тем и творческие задания</li>
+                </ul>
+                <div class="highlight-box">
+                    <span class="emoji-icon">✨</span>
+                    Задайте тему, стиль или сценарий — ИИ предложит готовое решение или основу для доработки вместе с классом!
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок 5: НейроХолст -->
+        <div class="section">
+            <div class="block block-pink">
+                <h2>🌟 Платформа НейроХолст</h2>
+                <p class="block-text">
+                    Обратите внимание на российский сервис «НейроХолст» — это платформа, которая по текстовому запросу (промту) помогает быстро создать визуально привлекательный комикс для урока или занятия.
+                </p>
+                <ul class="features-list">
+                    <li>Описываете идею комикса — сервис предлагает иллюстрации</li>
+                    <li>Быстрое создание графического контента</li>
+                    <li>Отечественная платформа, адаптированная под задачи образования</li>
+                    <li>Визуально привлекательные результаты, соответствующие вашему замыслу</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Блок 6: Заключение -->
+        <div class="section">
+            <div class="block block-dark">
+                <h2>🌟 Мощный инструмент для современного обучения</h2>
+                <p class="block-text">
+                    Сочетая генератор комиксов и возможности ИИ, вы получаете мощный инструмент для современного образовательного процесса. Он не только экономит время, но и вдохновляет учеников, делая обучение более интерактивным и запоминающимся.
+                </p>
+                <ul class="features-list">
+                    <li>Экономия времени на подготовку визуального материала</li>
+                    <li>Вдохновение и мотивация учащихся к активной работе</li>
+                    <li>Развитие креативного мышления и навыков визуализации</li>
+                    <li>Создание по-настоящему увлекательного образовательного процесса</li>
+                    <li>Интеграция современных технологий в традиционное обучение</li>
+                </ul>
+                <p style="margin-top: 30px; font-weight: 600; font-size: 1.1rem;">
+                    💫 Используйте генератор комиксов, чтобы сделать обучение современным, наглядным и по-настоящему увлекательным!
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
